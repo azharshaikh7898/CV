@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Azhar Shaikh — DevOps & Cloud Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+/* ─── CUSTOM CURSOR ─── */
+*{cursor:none!important}
+#cur{position:fixed;width:10px;height:10px;background:#e8ff47;border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .12s ease,width .2s ease,height .2s ease;mix-blend-mode:difference}
+#cur.big{width:48px;height:48px}
+
+/* ─── RESET ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Geist Mono',monospace;
+  background:#0d0d0d;
+  color:#f0ebe0;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:#e8ff47}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ─── VARIABLES ─── */
+:root{
+  --lime:#e8ff47;
+  --ink:#0d0d0d;
+  --paper:#f0ebe0;
+  --rust:#c8472a;
+  --dim:#2a2a2a;
+  --muted:#5a5a5a;
+  --border:#2a2a2a;
+}
+
+/* ─── NOISE GRAIN ─── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)' opacity='0.055'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:8000;opacity:1;
+}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:700;
+  padding:0 48px;
+  height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:rgba(13,13,13,.92);
+  backdrop-filter:blur(12px);
+}
+.nav-wordmark{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.5rem;letter-spacing:3px;
+  color:var(--lime);
+}
+.nav-menu{display:flex;gap:32px;list-style:none}
+.nav-menu a{
+  font-family:'Geist Mono',monospace;
+  font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);
+  transition:color .2s;
+}
+.nav-menu a:hover{color:var(--paper)}
+.nav-hire{
+  font-family:'Geist Mono',monospace;
+  font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
+  padding:8px 20px;
+  border:1px solid var(--lime);
+  color:var(--lime);
+  transition:background .2s,color .2s;
+}
+.nav-hire:hover{background:var(--lime);color:var(--ink)}
+.ham-btn{display:none;flex-direction:column;gap:4px;background:none;border:none;padding:4px}
+.ham-btn span{display:block;width:20px;height:1px;background:var(--paper)}
+
+/* ─── HERO ─── */
+#hero{
+  min-height:100vh;
+  padding:100px 48px 60px;
+  display:grid;
+  grid-template-rows:auto 1fr auto;
+  position:relative;
+  border-bottom:1px solid var(--border);
+  overflow:hidden;
+}
+
+/* big rotating ring */
+.hero-ring{
+  position:absolute;
+  right:-180px;top:50%;transform:translateY(-50%);
+  width:560px;height:560px;
+  border-radius:50%;
+  border:1px solid rgba(232,255,71,.12);
+  animation:spin 28s linear infinite;
+  pointer-events:none;
+}
+.hero-ring::before{
+  content:'';position:absolute;inset:40px;border-radius:50%;
+  border:1px solid rgba(232,255,71,.07);
+}
+.hero-ring::after{
+  content:'';position:absolute;inset:80px;border-radius:50%;
+  border:1px solid rgba(232,255,71,.04);
+}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+
+/* dot grid */
+.dot-grid{
+  position:absolute;left:0;top:0;
+  width:100%;height:100%;
+  background-image:radial-gradient(circle,rgba(255,255,255,.055) 1px,transparent 1px);
+  background-size:32px 32px;
+  pointer-events:none;
+}
+
+.hero-eyebrow{
+  font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);
+  display:flex;align-items:center;gap:12px;
+  position:relative;z-index:1;
+}
+.hero-eyebrow span{display:inline-block;width:32px;height:1px;background:var(--muted)}
+
+.hero-name-block{
+  position:relative;z-index:1;
+  align-self:center;
+}
+.hero-big{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,14vw,13rem);
+  line-height:.88;
+  letter-spacing:-1px;
+  color:var(--paper);
+}
+.hero-big .lime{color:var(--lime)}
+.hero-big .italic-serif{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;
+  font-size:clamp(3rem,8vw,7.5rem);
+  color:var(--paper);
+  opacity:.65;
+}
+
+/* hand-drawn squiggle under name */
+.squiggle{
+  width:clamp(180px,35vw,420px);
+  height:14px;
+  margin-top:4px;
+  fill:none;
+  stroke:var(--lime);
+  stroke-width:2.5;
+  stroke-linecap:round;
+}
+
+.hero-sub{
+  position:relative;z-index:1;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  flex-wrap:wrap;gap:32px;
+  padding-top:32px;
+  border-top:1px solid var(--border);
+  margin-top:32px;
+}
+.hero-desc{
+  font-size:.88rem;color:var(--muted);
+  max-width:380px;line-height:1.9;
+  font-family:'Geist Mono',monospace;
+}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn-solid{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 26px;
+  background:var(--lime);color:var(--ink);
+  font-family:'Geist Mono',monospace;
+  font-size:.78rem;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  transition:opacity .2s,transform .2s;
+}
+.btn-solid:hover{opacity:.85;transform:translate(-2px,-2px)}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 24px;
+  border:1px solid var(--border);color:var(--muted);
+  font-family:'Geist Mono',monospace;
+  font-size:.78rem;letter-spacing:2px;text-transform:uppercase;
+  transition:border-color .2s,color .2s,transform .2s;
+}
+.btn-ghost:hover{border-color:var(--paper);color:var(--paper);transform:translate(-2px,-2px)}
+
+/* hero stats bar */
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:0;
+  border-top:1px solid var(--border);
+  border-left:1px solid var(--border);
+  margin-top:48px;
+}
+.hs{
+  flex:1;min-width:100px;
+  padding:20px 28px;
+  border-right:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+}
+.hs-n{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.8rem;letter-spacing:1px;
+  color:var(--lime);line-height:1;
+}
+.hs-l{font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-top:4px}
+
+/* ─── SECTION BASE ─── */
+section{padding:100px 48px;border-bottom:1px solid var(--border)}
+
+.sec-header{
+  display:flex;align-items:baseline;gap:16px;
+  margin-bottom:72px;
+}
+.sec-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1rem;letter-spacing:3px;color:var(--muted);
+}
+.sec-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.8rem,6vw,5.5rem);
+  letter-spacing:1px;
+  line-height:.95;
+  color:var(--paper);
+}
+.sec-title em{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;color:var(--lime);
+}
+
+/* ─── ABOUT ─── */
+#about{background:#0d0d0d}
+.about-layout{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:start;
+}
+.about-left{}
+.about-role-tag{
+  display:inline-block;
+  padding:4px 12px;
+  border:1px solid var(--lime);
+  color:var(--lime);
+  font-size:.68rem;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:28px;
+}
+.about-p{
+  font-size:.88rem;color:#9a9585;
+  line-height:2;margin-bottom:20px;
+}
+.about-p strong{color:var(--paper);font-weight:500}
+
+.about-right{}
+.about-info-grid{display:flex;flex-direction:column;gap:0}
+.info-row{
+  display:flex;align-items:baseline;justify-content:space-between;
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
+  font-size:.82rem;
+}
+.info-label{color:var(--muted);letter-spacing:1px;text-transform:uppercase;font-size:.68rem}
+.info-val{color:var(--paper)}
+
+/* big rotated text */
+.about-rotated{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:7rem;
+  color:transparent;
+  -webkit-text-stroke:1px rgba(232,255,71,.12);
+  transform:rotate(-90deg) translateX(-60%);
+  transform-origin:left top;
+  position:absolute;
+  right:-120px;top:50%;
+  letter-spacing:8px;
+  pointer-events:none;
+  white-space:nowrap;
+}
+
+/* ─── SKILLS ─── */
+#skills{background:#111111;position:relative}
+.skills-layout{
+  display:grid;
+  grid-template-columns:240px 1fr;
+  gap:80px;
+  align-items:start;
+}
+.skills-sidebar{}
+.skills-sidebar p{font-size:.78rem;color:var(--muted);line-height:1.9}
+
+.skill-groups{display:flex;flex-direction:column;gap:48px}
+.sg-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:3px;
+  color:var(--lime);
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+  margin-bottom:20px;
+}
+.skill-items{display:flex;flex-wrap:wrap;gap:10px}
+.sk{
+  padding:7px 16px;
+  border:1px solid var(--border);
+  font-size:.75rem;letter-spacing:1px;
+  color:#9a9585;
+  transition:all .2s;
+  position:relative;
+  overflow:hidden;
+}
+.sk::before{
+  content:'';position:absolute;inset:0;
+  background:var(--lime);
+  transform:translateY(100%);
+  transition:transform .2s;
+  z-index:0;
+}
+.sk span{position:relative;z-index:1;transition:color .2s}
+.sk:hover::before{transform:translateY(0)}
+.sk:hover span{color:var(--ink)}
+
+/* ─── PROJECTS ─── */
+#projects{background:#0d0d0d}
+.proj-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--border)}
+.proj-item{
+  display:grid;
+  grid-template-columns:64px 1fr auto;
+  gap:40px;
+  align-items:center;
+  padding:36px 0;
+  border-bottom:1px solid var(--border);
+  transition:background .2s;
+  position:relative;
+}
+.proj-item::before{
+  content:'';position:absolute;inset:0;
+  background:var(--dim);
+  opacity:0;transition:opacity .2s;
+  pointer-events:none;
+}
+.proj-item:hover::before{opacity:1}
+.proj-item>*{position:relative;z-index:1}
+
+.proj-num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2rem;color:var(--muted);letter-spacing:2px;
+  line-height:1;
+}
+.proj-body{}
+.proj-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(1.4rem,3vw,2.4rem);
+  letter-spacing:1px;
+  color:var(--paper);
+  margin-bottom:8px;
+  transition:color .2s;
+}
+.proj-item:hover .proj-name{color:var(--lime)}
+.proj-desc-short{font-size:.78rem;color:var(--muted);line-height:1.8;max-width:560px;margin-bottom:14px}
+.proj-tags{display:flex;gap:8px;flex-wrap:wrap}
+.ptag{
+  font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);padding:3px 8px;border:1px solid var(--border);
+}
+.proj-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.proj-link-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--muted);
+  border:1px solid var(--border);
+  padding:7px 14px;
+  transition:all .2s;
+  white-space:nowrap;
+}
+.proj-link-btn:hover{border-color:var(--lime);color:var(--lime)}
+
+/* ─── EXPERIENCE ─── */
+#experience{background:#111111}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border)}
+.exp-card{
+  background:#111111;
+  padding:48px 40px;
+  position:relative;
+  overflow:hidden;
+}
+.exp-card::after{
+  content:'';
+  position:absolute;top:0;left:0;width:3px;height:0;
+  background:var(--lime);
+  transition:height .4s ease;
+}
+.exp-card:hover::after{height:100%}
+.exp-period{
+  font-size:.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--lime);margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.exp-period::after{content:'';flex:1;height:1px;background:var(--border)}
+.exp-co{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:2.2rem;letter-spacing:1px;
+  color:var(--paper);margin-bottom:4px;
+}
+.exp-role{
+  font-size:.75rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:24px;
+}
+.exp-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-list li{
+  font-size:.8rem;color:#6a6555;line-height:1.75;
+  padding-left:20px;position:relative;
+}
+.exp-list li::before{
+  content:'→';position:absolute;left:0;
+  color:var(--lime);font-size:.72rem;
+}
+
+/* ─── CERTS ─── */
+#certifications{background:#0d0d0d}
+.cert-row{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;
+  background:var(--border);
+  border:1px solid var(--border);
+}
+.cert-tile{
+  background:#0d0d0d;
+  padding:40px 32px;
+  transition:background .2s;
+  position:relative;
+}
+.cert-tile:hover{background:#111111}
+.cert-tile::before{
+  content:attr(data-n);
+  font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;
+  color:rgba(232,255,71,.06);
+  position:absolute;top:16px;right:20px;
+  line-height:1;pointer-events:none;
+}
+.cert-issuer{
+  font-size:.62rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--lime);margin-bottom:16px;
+}
+.cert-name{
+  font-family:'Instrument Serif',serif;
+  font-style:italic;
+  font-size:1.25rem;
+  color:var(--paper);
+  line-height:1.4;margin-bottom:20px;
+}
+.cert-verified{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.65rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);
+}
+.cert-verified::before{content:'✓';color:var(--lime)}
+
+/* ─── CONTACT ─── */
+#contact{
+  background:#0d0d0d;
+  min-height:60vh;
+  display:flex;flex-direction:column;
+  justify-content:center;
+  text-align:left;
+  position:relative;
+  overflow:hidden;
+}
+.contact-bg-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(5rem,18vw,18rem);
+  color:transparent;
+  -webkit-text-stroke:1px rgba(232,255,71,.05);
+  position:absolute;bottom:-20px;left:0;right:0;
+  letter-spacing:8px;white-space:nowrap;
+  pointer-events:none;line-height:1;
+  overflow:hidden;
+}
+.contact-inner{position:relative;z-index:1}
+.contact-label{
+  font-size:.72rem;letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);margin-bottom:20px;
+}
+.contact-email{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(2.4rem,7vw,7rem);
+  letter-spacing:1px;
+  line-height:.95;
+  color:var(--paper);
+  display:block;
+  margin-bottom:48px;
+  transition:color .2s;
+}
+.contact-email:hover{color:var(--lime)}
+.contact-links{display:flex;flex-wrap:wrap;gap:12px}
+.clink{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;
+  border:1px solid var(--border);
+  font-size:.72rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--muted);
+  transition:all .2s;
+}
+.clink:hover{border-color:var(--lime);color:var(--lime)}
+.clink i{font-size:.8rem}
+
+/* ─── FOOTER ─── */
+footer{
+  padding:24px 48px;
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:12px;
+}
+.ft-brand{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:1.1rem;letter-spacing:3px;color:var(--lime);
+}
+.ft-copy{font-size:.65rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+
+/* ─── REVEAL ─── */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ─── MOBILE ─── */
+@media(max-width:900px){
+  nav{padding:0 24px}
+  .nav-menu{display:none;flex-direction:column;position:fixed;top:56px;left:0;right:0;background:#0d0d0d;border-bottom:1px solid var(--border);padding:24px;gap:20px}
+  .nav-menu.open{display:flex}
+  .ham-btn{display:flex}
+  #hero,.about-layout,.skills-layout,.exp-grid,.cert-row{padding-left:24px;padding-right:24px}
+  section{padding:60px 24px}
+  .about-layout,.skills-layout,.exp-grid{grid-template-columns:1fr}
+  .cert-row{grid-template-columns:1fr}
+  .proj-item{grid-template-columns:40px 1fr;gap:20px}
+  .proj-actions{display:none}
+  footer{padding:20px 24px}
+  .contact-bg-text{display:none}
+  #hero{padding:90px 24px 48px}
+}
+</style>
+</head>
+<body>
+
+<!-- cursor -->
+<div id="cur"></div>
+
+<!-- ══════ NAV ══════ -->
+<nav>
+  <div class="nav-wordmark">AZH∧R</div>
+  <ul class="nav-menu" id="navMenu">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certs</a></li>
+  </ul>
+  <a href="#contact" class="nav-hire">Hire Me</a>
+  <button class="ham-btn" id="hamBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ══════ HERO ══════ -->
+<section id="hero">
+  <div class="dot-grid"></div>
+  <div class="hero-ring"></div>
+
+  <div class="hero-eyebrow">
+    <span></span>
+    Mohd Azhar Shaikh &nbsp;·&nbsp; Indore, India &nbsp;·&nbsp; 2026
+  </div>
+
+  <div class="hero-name-block">
+    <div class="hero-big">
+      DEVOPS<br/>
+      <span class="italic-serif">&amp; Cloud</span><br/>
+      <span class="lime">ENGINEER</span>
+    </div>
+    <!-- hand-drawn squiggle SVG -->
+    <svg class="squiggle" viewBox="0 0 420 14" preserveAspectRatio="none">
+      <path d="M2,7 C30,2 58,12 86,7 C114,2 142,12 170,7 C198,2 226,12 254,7 C282,2 310,12 338,7 C366,2 394,12 418,7"/>
+    </svg>
+
+    <div class="hero-sub">
+      <p class="hero-desc">
+        Fourth-year CS undergrad building scalable pipelines,<br/>
+        containerised microservices &amp; cloud-native systems.<br/>
+        <span style="color:#4a4535;margin-top:8px;display:block">// B.Tech CSE · Medi-caps University · CGPA 7.51</span>
+      </p>
+      <div class="hero-ctas">
+        <a href="#projects" class="btn-solid"><i class="fas fa-arrow-right"></i>View Work</a>
+        <a href="https://drive.google.com/file/d/11KQ0guZnKDT9gZHEQ1AaEtyQRP8KBLUM/view" target="_blank" class="btn-ghost"><i class="fas fa-download"></i>Resume</a>
+        <a href="#contact" class="btn-ghost"><i class="fas fa-paper-plane"></i>Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hs">
+      <div class="hs-n">3+</div>
+      <div class="hs-l">Projects Shipped</div>
+    </div>
+    <div class="hs">
+      <div class="hs-n">3×</div>
+      <div class="hs-l">Cisco Certified</div>
+    </div>
+    <div class="hs">
+      <div class="hs-n">7.51</div>
+      <div class="hs-l">CGPA</div>
+    </div>
+    <div class="hs">
+      <div class="hs-n">'26</div>
+      <div class="hs-l">Graduating</div>
+    </div>
+    <div class="hs">
+      <div class="hs-n">∞</div>
+      <div class="hs-l">Coffee Consumed</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ ABOUT ══════ -->
+<section id="about">
+  <div class="sec-header reveal">
+    <span class="sec-num">01 /</span>
+    <h2 class="sec-title">About <em>me</em></h2>
+  </div>
+
+  <div class="about-layout">
+    <div class="about-left reveal">
+      <div class="about-role-tag">Software Engineer</div>
+      <p class="about-p">
+        I'm a <strong>fourth-year Computer Science student</strong> who lives in the space between writing code and shipping infrastructure. Not just a developer — someone who thinks in systems, pipelines, and containers.
+      </p>
+      <p class="about-p">
+        My day-to-day involves building <strong>self-healing CI/CD pipelines</strong>, designing <strong>microservices on Kubernetes</strong>, and making deployment look effortless. I care deeply about reliability, observability, and automation that actually works in production.
+      </p>
+      <p class="about-p">
+        When I'm not pushing to GitHub, I'm reading RFC documents, tinkering with Helm charts, or thinking about the next system I want to break (and fix) before anyone notices.
+      </p>
+    </div>
+
+    <div class="about-right reveal">
+      <div class="about-info-grid">
+        <div class="info-row">
+          <span class="info-label">Location</span>
+          <span class="info-val">Indore, India</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">University</span>
+          <span class="info-val">Medi-caps University</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Degree</span>
+          <span class="info-val">B.Tech CSE · 4th Year</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">CGPA</span>
+          <span class="info-val">7.51</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Status</span>
+          <span class="info-val" style="color:#e8ff47">→ Open to Work</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Speciality</span>
+          <span class="info-val">DevOps · Cloud · Backend</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Email</span>
+          <span class="info-val">azharconnects8@gmail.com</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">GitHub</span>
+          <span class="info-val">azharshaikh7898</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ SKILLS ══════ -->
+<section id="skills">
+  <div class="sec-header reveal">
+    <span class="sec-num">02 /</span>
+    <h2 class="sec-title">Skills <em>&amp; Stack</em></h2>
+  </div>
+
+  <div class="skills-layout">
+    <div class="skills-sidebar reveal">
+      <p>Tools and technologies I use to design, build, and ship production-grade systems. Accumulated through real projects — not tutorials.</p>
+    </div>
+
+    <div class="skill-groups reveal">
+      <div>
+        <div class="sg-title">Cloud &amp; DevOps</div>
+        <div class="skill-items">
+          <div class="sk"><span>AWS</span></div>
+          <div class="sk"><span>Docker</span></div>
+          <div class="sk"><span>Kubernetes</span></div>
+          <div class="sk"><span>Jenkins</span></div>
+          <div class="sk"><span>Helm</span></div>
+          <div class="sk"><span>CI / CD</span></div>
+          <div class="sk"><span>DevSecOps</span></div>
+          <div class="sk"><span>Agile</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sg-title">Programming</div>
+        <div class="skill-items">
+          <div class="sk"><span>Python</span></div>
+          <div class="sk"><span>JavaScript</span></div>
+          <div class="sk"><span>Node.js</span></div>
+          <div class="sk"><span>Bash</span></div>
+          <div class="sk"><span>HTML</span></div>
+          <div class="sk"><span>CSS</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sg-title">Web &amp; Databases</div>
+        <div class="skill-items">
+          <div class="sk"><span>React.js</span></div>
+          <div class="sk"><span>Express.js</span></div>
+          <div class="sk"><span>MongoDB</span></div>
+          <div class="sk"><span>MySQL</span></div>
+          <div class="sk"><span>REST APIs</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="sg-title">Tools &amp; Systems</div>
+        <div class="skill-items">
+          <div class="sk"><span>Git</span></div>
+          <div class="sk"><span>GitHub</span></div>
+          <div class="sk"><span>Linux</span></div>
+          <div class="sk"><span>OOP</span></div>
+          <div class="sk"><span>DSA</span></div>
+          <div class="sk"><span>Networking</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ PROJECTS ══════ -->
+<section id="projects">
+  <div class="sec-header reveal">
+    <span class="sec-num">03 /</span>
+    <h2 class="sec-title">Selected <em>Work</em></h2>
+  </div>
+
+  <div class="proj-list">
+
+    <div class="proj-item reveal">
+      <div class="proj-num">01</div>
+      <div class="proj-body">
+        <div class="proj-name">Media Processing Microservice</div>
+        <p class="proj-desc-short">Python microservices for video-to-audio conversion — containerised on Kubernetes with health checks, service monitoring, and Jenkins-driven CI deployment on AWS.</p>
+        <div class="proj-tags">
+          <span class="ptag">Python</span>
+          <span class="ptag">Docker</span>
+          <span class="ptag">Kubernetes</span>
+          <span class="ptag">Jenkins</span>
+          <span class="ptag">Helm</span>
+          <span class="ptag">AWS</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <a href="https://github.com/azharshaikh7898/video-to-audio" target="_blank" class="proj-link-btn">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-item reveal">
+      <div class="proj-num">02</div>
+      <div class="proj-body">
+        <div class="proj-name">Streaming App + DevSecOps Pipeline</div>
+        <p class="proj-desc-short">Netflix-style full-stack streaming platform in React + Node.js with MongoDB, wrapped in a DevSecOps pipeline — security scanning, automated testing, and cloud-native deployment baked in.</p>
+        <div class="proj-tags">
+          <span class="ptag">React</span>
+          <span class="ptag">Node.js</span>
+          <span class="ptag">MongoDB</span>
+          <span class="ptag">DevSecOps</span>
+          <span class="ptag">Cloud-Native</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <a href="https://github.com/azharshaikh7898/netflix-clone-" target="_blank" class="proj-link-btn">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+
+    <div class="proj-item reveal">
+      <div class="proj-num">03</div>
+      <div class="proj-body">
+        <div class="proj-name">Self-Healing CI/CD + Canary Deployment</div>
+        <p class="proj-desc-short">A CI/CD pipeline that heals itself — canary deployments with automated rollback on failure. Bash + Node.js scripts monitor release health in real-time on Linux + Jenkins + Docker.</p>
+        <div class="proj-tags">
+          <span class="ptag">Jenkins</span>
+          <span class="ptag">Docker</span>
+          <span class="ptag">Node.js</span>
+          <span class="ptag">Bash</span>
+          <span class="ptag">Linux</span>
+        </div>
+      </div>
+      <div class="proj-actions">
+        <a href="https://github.com/azharshaikh7898/Canary" target="_blank" class="proj-link-btn">
+          <i class="fab fa-github"></i> GitHub
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════ EXPERIENCE ══════ -->
+<section id="experience">
+  <div class="sec-header reveal">
+    <span class="sec-num">04 /</span>
+    <h2 class="sec-title">Experience</h2>
+  </div>
+
+  <div class="exp-grid">
+    <div class="exp-card reveal">
+      <div class="exp-period">Feb 2026 — Mar 2026</div>
+      <div class="exp-co">Future Invo Solutions</div>
+      <div class="exp-role">DevOps &amp; Cloud Intern</div>
+      <ul class="exp-list">
+        <li>Set up and maintained cloud infrastructure and DevOps tooling in a live production environment.</li>
+        <li>Built and managed CI/CD pipelines using Jenkins and Docker for automated deployments.</li>
+        <li>Deployed and managed containerised workloads using Kubernetes on cloud platforms.</li>
+        <li>Worked on infrastructure automation and monitoring with the engineering team.</li>
+      </ul>
+    </div>
+
+    <div class="exp-card reveal">
+      <div class="exp-period">Jun 2025 — Jul 2025</div>
+      <div class="exp-co">Medicaps University</div>
+      <div class="exp-role">CCNA Academy Trainee</div>
+      <ul class="exp-list">
+        <li>Completed Cisco-certified CCNA training covering networking principles and protocols.</li>
+        <li>Hands-on labs on routing, switching, wireless configuration, and troubleshooting.</li>
+        <li>Deepened knowledge in cybersecurity fundamentals and Python network automation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CERTIFICATIONS ══════ -->
+<section id="certifications">
+  <div class="sec-header reveal">
+    <span class="sec-num">05 /</span>
+    <h2 class="sec-title">Certifi<em>cations</em></h2>
+  </div>
+
+  <div class="cert-row">
+    <div class="cert-tile reveal" data-n="01">
+      <div class="cert-issuer">Cisco Systems</div>
+      <div class="cert-name">CCNA: Introduction to Networks</div>
+      <div class="cert-verified">Verified</div>
+    </div>
+    <div class="cert-tile reveal" data-n="02">
+      <div class="cert-issuer">Cisco Systems</div>
+      <div class="cert-name">Switching, Routing &amp; Wireless Essentials</div>
+      <div class="cert-verified">Verified</div>
+    </div>
+    <div class="cert-tile reveal" data-n="03">
+      <div class="cert-issuer">Cisco Systems</div>
+      <div class="cert-name">Enterprise Networking, Security &amp; Automation</div>
+      <div class="cert-verified">Verified</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ CONTACT ══════ -->
+<section id="contact">
+  <div class="contact-bg-text">LET'S TALK</div>
+  <div class="contact-inner reveal">
+    <div class="contact-label">// 06 — Get in touch</div>
+    <a href="mailto:azharconnects8@gmail.com" class="contact-email">
+      azharconnects8<br/>@gmail.com
+    </a>
+    <div class="contact-links">
+      <a href="https://linkedin.com/in/azhar-shaikh-a2120924a/" target="_blank" class="clink">
+        <i class="fab fa-linkedin"></i> LinkedIn
+      </a>
+      <a href="https://github.com/azharshaikh7898" target="_blank" class="clink">
+        <i class="fab fa-github"></i> GitHub
+      </a>
+      <a href="tel:+917898555765" class="clink">
+        <i class="fas fa-phone"></i> +91 7898 555 765
+      </a>
+      <a href="https://drive.google.com/file/d/11KQ0guZnKDT9gZHEQ1AaEtyQRP8KBLUM/view" target="_blank" class="clink">
+        <i class="fas fa-file"></i> Download Resume
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════ FOOTER ══════ -->
+<footer>
+  <div class="ft-brand">AZH∧R · 2026</div>
+  <p class="ft-copy">B.Tech CSE · Medi-caps University · Indore</p>
+  <p class="ft-copy">Designed &amp; coded by hand — no templates</p>
+</footer>
+
+<script>
+/* Custom cursor */
+const cur = document.getElementById('cur');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a,button,.sk,.proj-item,.cert-tile').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('big'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('big'));
+});
+
+/* Hamburger */
+const hamBtn = document.getElementById('hamBtn');
+const navMenu = document.getElementById('navMenu');
+hamBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+/* Navbar scroll */
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.borderBottomColor =
+    window.scrollY > 40 ? 'rgba(232,255,71,.15)' : 'var(--border)';
+}, {passive:true});
+
+/* Scroll reveal */
+const revEls = document.querySelectorAll('.reveal');
+function checkReveal() {
+  revEls.forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight - 30)
+      el.classList.add('on');
+  });
+}
+checkReveal();
+window.addEventListener('scroll', checkReveal, {passive:true});
+window.addEventListener('resize', checkReveal, {passive:true});
+</script>
+</body>
+</html>
